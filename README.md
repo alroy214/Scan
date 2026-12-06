@@ -1,16 +1,15 @@
 # Scan
 
-An Android computer vision prototype exploring real-time face detection and camera-frame processing.
+An Android computer vision prototype exploring the path from camera frames to on-screen face geometry, with asynchronous processing and explicit coordinate transformations.
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF) ![Status](https://img.shields.io/badge/Status-Historical%20prototype-64748b)
 
-## Features
+## Engineering approach
 
-- Live camera preview using CameraView.
-- Face detection using Google ML Kit.
-- Bounding-box overlay with orientation and front-camera coordinate correction.
-- Background frame processing with busy-frame dropping.
-- Device sensor and rotation experiments.
+- **Frame processing:** CameraView frames are converted to ML Kit input images and submitted through a dedicated background executor.
+- **Backpressure:** synchronized processing state drops incoming frames while detection is busy rather than building a frame queue.
+- **Coordinate mapping:** rotation-dependent dimensions, independent axis scaling and front-camera mirroring transform detection bounds into overlay coordinates.
+- **Rendering:** results are dispatched to the UI thread and drawn by a custom Canvas view. ML Kit tracking IDs are used internally, not for identity recognition.
 
 ## Tech stack
 
